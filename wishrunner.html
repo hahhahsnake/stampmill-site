@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Wishrunner · Stamp Mill Software</title>
+  <link rel="canonical" href="https://stampmillsoftware.com/wishrunner.html"><meta name="description" content="Wishrunner is a one-thumb endless runner for iPhone and Android. Granny Glimmer, a sprinting fairy godmother, races through four storybook worlds before the clock strikes midnight.">
+<link rel="stylesheet" href="/fonts-wishrunner.css">
+<style>
+/* Layout: the game's own night sky. Hero with the icon, the night as four framed screens, the two-button moves, then features. */
+:root{
+  --night:#16123a; --night-2:#1f1a4d; --line:#3a3180;
+  --star:#fff6e8; --muted:#c3b9f0; --gold:#ffd45e; --pink:#ff7ac6; --lav:#b79cf2;
+  --display:'Lilita One','Arial Rounded MT Bold',system-ui,sans-serif; --body:'Nunito',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--star);font-family:var(--body);font-size:17px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
+img{max-width:100%;display:block}
+a{color:var(--gold)}
+a:hover{color:#ffe9a0}
+.wrap{max-width:1040px;margin:0 auto}
+section{padding-block:56px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;line-height:1.05}
+h2{font-size:clamp(30px,5vw,44px);margin-bottom:12px}
+p{margin:0 0 1em;max-width:62ch}
+.crumbs{margin:20px 0 0;font-size:15px;font-weight:700}
+.eyebrow{font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);margin-bottom:10px}
+.banner{width:100%;height:auto;margin-top:20px;border-radius:24px;border:3px solid var(--line);box-shadow:0 16px 50px rgba(0,0,0,.45)}
+.hero{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center;padding-block:48px 32px}
+.hero .icon{width:200px;height:200px;border-radius:44px;box-shadow:0 0 60px rgba(183,156,242,.45)}
+.hero h1{font-size:clamp(48px,9vw,84px);letter-spacing:.01em}
+.hero h1 span{color:var(--gold)}
+.tag{font-size:20px;font-weight:700;margin:14px 0 22px}
+.badges{display:flex;flex-wrap:wrap;gap:10px}
+.badge{border-radius:999px;background:var(--night-2);border:2px solid var(--line);padding:8px 16px;font-weight:800;font-size:15px}
+.badge b{color:var(--gold)}
+.screens{display:grid;gap:32px}
+.screen{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:center}
+.screen:nth-child(even){grid-template-columns:1fr 1.5fr}
+.screen:nth-child(even) .shot{order:2}
+.shot{width:100%;height:auto;border-radius:18px;border:3px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.screen .time{font-weight:800;font-size:14px;letter-spacing:.12em;color:var(--gold);margin-bottom:6px}
+.screen h3{font-size:30px;margin-bottom:8px}
+.screen p{color:var(--muted)}
+.moves{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.move{background:var(--night-2);border:2px solid var(--line);border-radius:22px;padding:18px;min-width:0}
+.move img{width:100%;height:170px;object-fit:contain;margin-bottom:8px}
+.move h3{font-size:26px;margin-bottom:4px}
+.move .how{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--pink);margin-bottom:6px}
+.move p{color:var(--muted);font-size:15px;margin:0}
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 32px;list-style:none;padding:0;margin:0}
+.feat li{padding-left:26px;position:relative}
+.feat li::before{content:"";position:absolute;left:0;top:.35em;width:16px;height:16px;background:var(--gold);
+  clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+footer{border-top:2px solid var(--line);padding-block:28px 48px;color:var(--muted);font-size:15px}
+@media (max-width:820px){
+  .moves{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;gap:20px}
+  .hero .icon{width:120px;height:120px;border-radius:28px}
+  .screen,.screen:nth-child(even){grid-template-columns:1fr}
+  .screen:nth-child(even) .shot{order:0}
+  .feat{grid-template-columns:1fr}
+}
+@media (max-width:460px){
+  .moves{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="crumbs"><a href="/">&larr; Stamp Mill Software</a> &middot; <a href="/#apps">Apps</a> &middot; <a href="/#games">Games</a> &middot; <a href="/#support">Support</a></p>
+  <img class="banner" src="wishrunner-midnight.jpg" width="1600" height="900" alt="Granny Glimmer running past giant gears and a clock face in the Midnight Clocktower">
+  <header class="hero">
+    <img class="icon" src="wishrunner-icon.png" width="400" height="400" alt="Wishrunner app icon: Granny Glimmer with her star wand on a violet night sky">
+    <div>
+      <div class="eyebrow">Endless runner for iPhone and Android</div>
+      <h1>Wish<span>runner</span></h1>
+      <p class="tag">Granny Glimmer is 300 years old and runs like the wind. Jump, flutter and wand-dash through four storybook worlds, and grant every wish before the clock strikes midnight.</p>
+      <div class="badges">
+        <span class="badge"><b>1</b> thumb</span>
+        <span class="badge"><b>4</b> worlds</span>
+        <span class="badge"><b>3</b> wishes a run</span>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="eyebrow">One night, four worlds</div>
+    <h2>Race the clock to midnight</h2>
+    <p>Every run starts at 9 PM. Each quarter hour the world speeds up and the sky gets darker, until the clock strikes twelve and Midnight Mode triples your score.</p>
+    <div class="screens">
+      <div class="screen"><img class="shot" src="wishrunner-glade.jpg" width="1600" height="900" loading="lazy" alt="Granny Glimmer granting a wish in the pink Twilight Glade as crystals turn to pixie dust"><div><div class="time">9 PM</div><h3>Twilight Glade</h3><p>Blossom trees, firefly skies and wide, friendly platforms. Smash your first Star Crystals, fill the Wish meter, and turn the next ones into pixie dust.</p></div></div>
+      <div class="screen"><img class="shot" src="wishrunner-pumpkins.jpg" width="1600" height="900" loading="lazy" alt="Granny Glimmer running toward a wall of three star crystals on Pumpkin Patch Road under a full moon"><div><div class="time">10 PM</div><h3>Pumpkin Patch Road</h3><p>The moon is up and the road to the palace gets gappier by the minute. A single crystal can be jumped; a wall of three has to be dashed.</p></div></div>
+      <div class="screen"><img class="shot" src="wishrunner-glass.jpg" width="1600" height="900" loading="lazy" alt="Granny Glimmer on a 17-crystal combo beside a stained-glass rose window on the Glass Palace Rooftops"><div><div class="time">11 PM</div><h3>Glass Palace Rooftops</h3><p>Gold-trimmed rooftops, spires and a rose window. The pace is fast now, so trust the pixie dust: it traces the jump.</p></div></div>
+      <div class="screen"><img class="shot" src="wishrunner-midnight-play.jpg" width="1600" height="900" loading="lazy" alt="Granny Glimmer jumping between platforms in the Midnight Clocktower while Midnight Mode triples the score"><div><div class="time">Midnight</div><h3>Midnight Clocktower</h3><p>Gears, pendulums and a clock face the size of the sky. Survive past twelve and every point counts three times.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Two buttons, one fairy godmother</div>
+    <h2>Easy to learn, hard to put down</h2>
+    <div class="moves">
+      <div class="move"><img src="wishrunner-run.png" loading="lazy" alt="Granny Glimmer running with her wand held like a relay baton"><div class="how">Left side</div><h3>Jump</h3><p>Tap to jump, hold to jump higher.</p></div>
+      <div class="move"><img src="wishrunner-flutter.png" loading="lazy" alt="Granny Glimmer fluttering her tiny wings in mid-air"><div class="how">Left side, again</div><h3>Flutter</h3><p>Her wings are tiny, but they buy you a second jump.</p></div>
+      <div class="move"><img src="wishrunner-dash.png" loading="lazy" alt="Granny Glimmer wand-dashing with a rainbow streak behind her"><div class="how">Right side</div><h3>Wand Dash</h3><p>Smash through Star Crystals. Each one refunds the dash, so chain them.</p></div>
+      <div class="move"><img src="wishrunner-wish.png" loading="lazy" alt="Granny Glimmer raising her wand in a starburst"><div class="how">Swipe up</div><h3>Grant a Wish</h3><p>Fill the Wish meter and turn every crystal on screen into pixie dust.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">What you get</div>
+    <h2>Built for one thumb and short breaks</h2>
+    <ul class="feat">
+      <li>Runs that last a few minutes, with instant restarts</li>
+      <li>Three Wishes a run: miss a jump and make a wish</li>
+      <li>Combo chains for dashing crystal to crystal</li>
+      <li>Midnight Mode: everything scores triple after twelve</li>
+      <li>Levels built fresh every run from hand-made rules, so no two nights match</li>
+      <li>Forgiving ledges: clip a corner and Granny hauls herself up</li>
+      <li>Hand-drawn storybook art, played completely straight</li>
+      <li>No account, and your best score stays on your phone</li>
+    </ul>
+  </section>
+
+  <footer><p>Wishrunner is in development for iPhone and Android. Screens on this page are from the current development build; worlds, features and pricing may change before release, and pricing will be posted here before launch.</p><p>A game by <a href="/">Stamp Mill Software</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="mailto:apps@stampmillsoftware.com">apps@stampmillsoftware.com</a></p><p>&copy; 2026 Stamp Mill Software, a <a href="https://lodelineholdings.com/">Lodeline Holdings</a> company.</p></footer>
+</div>
+</body>
+</html>
