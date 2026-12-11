@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Outcropper · Stamp Mill Software</title>
+  <link rel="canonical" href="https://stampmillsoftware.com/outcropper.html"><meta name="description" content="Outcropper is a retro pixel-art prospecting game for iPhone and iPad. Read the surface geology, dig for hidden coal, iron, copper, silver, gold and uranium, then haul it to town to mill, refine and sell.">
+<link rel="stylesheet" href="/fonts.css">
+<style>
+/* Layout: dusk over the mining district. Hero with the icon, then four framed screens alternating sides, then features. The geology bands under the hero echo the icon's strata. */
+:root{
+  --rock:#1c1512; --rock-2:#2a201b; --line:#4a3a30;
+  --dust:#f3e6d3; --muted:#c9b8a3; --ore:#f0b43c; --mal:#5cc58a; --rust:#c8552d;
+  --display:'Bricolage Grotesque',system-ui,sans-serif; --body:'Atkinson Hyperlegible',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--rock);color:var(--dust);font-family:var(--body);font-size:17px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
+img{max-width:100%;display:block}
+a{color:var(--ore)}
+a:hover{color:#ffd27a}
+.wrap{max-width:1040px;margin:0 auto}
+section{padding-block:56px}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;line-height:1.05}
+h2{font-size:clamp(28px,4.6vw,42px);margin-bottom:12px}
+p{margin:0 0 1em;max-width:62ch}
+.crumbs{margin:20px 0 0;font-size:15px;font-weight:700}
+.kicker{font-weight:700;font-size:15px;color:var(--mal);margin-bottom:8px}
+.banner{width:100%;height:auto;margin-top:20px;border-radius:14px;border:3px solid var(--line);image-rendering:pixelated}
+.strata{height:28px;margin-top:-3px;border-radius:0 0 14px 14px;
+  background:linear-gradient(#5b8a3a 0 4px,#7a3d24 4px 9px,#c8552d 9px 13px,#d9c9ae 13px 17px,#3a3230 17px 21px,#a98a62 21px 25px,#55504c 25px)}
+.hero{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center;padding-block:44px 28px}
+.hero .icon{width:200px;height:200px;border-radius:44px;image-rendering:pixelated}
+.hero h1{font-size:clamp(46px,9vw,82px);letter-spacing:-.01em}
+.tag{font-size:20px;font-weight:700;margin:14px 0 22px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
+.facts li{border-radius:8px;background:var(--rock-2);border:2px solid var(--line);padding:6px 14px;font-weight:700;font-size:15px}
+.facts b{color:var(--ore)}
+.screens{display:grid;gap:36px}
+.screen{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:center}
+.screen:nth-child(even){grid-template-columns:1fr 1.5fr}
+.screen:nth-child(even) .shot{order:2}
+.shot{width:100%;height:auto;border-radius:12px;border:3px solid var(--line);image-rendering:pixelated}
+.screen h3{font-size:28px;margin-bottom:8px}
+.screen p{color:var(--muted)}
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 32px;list-style:none;padding:0;margin:0}
+.feat li{padding-left:24px;position:relative}
+.feat li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;background:var(--ore)}
+.license{margin-top:32px;background:var(--rock-2);border:2px solid var(--line);border-radius:14px;padding:22px 24px}
+.license h3{font-size:24px;margin-bottom:8px}
+.license p{color:var(--muted);margin-bottom:.6em}
+footer{border-top:2px solid var(--line);padding-block:28px 48px;color:var(--muted);font-size:15px}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;gap:20px}
+  .hero .icon{width:120px;height:120px;border-radius:28px}
+  .screen,.screen:nth-child(even){grid-template-columns:1fr}
+  .screen:nth-child(even) .shot{order:0}
+  .feat{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="crumbs"><a href="/">&larr; Stamp Mill Software</a> &middot; <a href="/#apps">Apps</a> &middot; <a href="/#games">Games</a> &middot; <a href="/#support">Support</a></p>
+  <img class="banner" src="outcropper-banner.jpg" width="1280" height="440" alt="The prospector standing in town at dusk between the General Store, the Assay &amp; Exchange and the Mill &amp; Smelter">
+  <div class="strata" aria-hidden="true"></div>
+  <header class="hero">
+    <img class="icon" src="outcropper-icon.png" width="400" height="400" alt="Outcropper app icon: a pixel-art prospector with a pick above layered rock and a gold-flecked quartz vein">
+    <div>
+      <p class="kicker">Prospecting game for iPhone and iPad</p>
+      <h1>Outcropper</h1>
+      <p class="tag">Ore looks like plain rock until your pick strikes it. Read the ground, dig where the geology points, and haul your find back to town to mill, refine and sell.</p>
+      <ul class="facts">
+        <li><b>6</b> ores</li>
+        <li><b>12</b> districts around one town</li>
+        <li><b>1</b> pick to start</li>
+      </ul>
+    </div>
+  </header>
+
+  <section>
+    <h2>Dig where the geology points</h2>
+    <p>Each ore sits in its own kind of ground, the way it does in the real West. Learn the signs and the hills start talking.</p>
+    <div class="screens">
+      <div class="screen"><img class="shot" src="outcropper-clues.jpg" width="1280" height="720" loading="lazy" alt="The prospector on a rust-red gossan hill with green-stained float stones on the surface"><div><h3>Read the surface</h3><p>Rusty gossan caps, green-stained float, banded red ridges, black sand in the creek. Every clue you spot goes into your field notes.</p></div></div>
+      <div class="screen"><img class="shot" src="outcropper-underground.jpg" width="1280" height="720" loading="lazy" alt="A small cave lit by the prospector's cap lamp, with green malachite above, blue chalcocite around and yellow chalcopyrite below"><div><h3>Ore hides in plain rock</h3><p>Copper sits in layers: green malachite, then rich blue chalcocite under the water table, then chalcopyrite going deep. Your pick shows what each block really is.</p></div></div>
+      <div class="screen"><img class="shot" src="outcropper-handbook.jpg" width="1280" height="720" loading="lazy" alt="The Field notes screen with the Prospector's handbook entries for coal, iron, copper and gold"><div><h3>A handbook that teaches real geology</h3><p>Coal seams between sandstone and shale, porphyry copper under a gossan cap, lode gold in quartz through greenstone. Firedamp is real too: an open flame near gas is trouble.</p></div></div>
+      <div class="screen"><img class="shot" src="outcropper-town.jpg" width="1280" height="720" loading="lazy" alt="The town at dusk with the General Store, Assay &amp; Exchange and Mill &amp; Smelter"><div><h3>Mill it, sell it, dig deeper</h3><p>Sell raw ore at the Assay office or run it through the mill and smelter for more. Spend it on a better pick, an electric cap lamp, a bigger sack and more ladders.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What you get</h2>
+    <ul class="feat">
+      <li>Coal, iron, copper, silver, gold and uranium, each in its own district</li>
+      <li>Surface clues, a dip needle and a Geiger counter to find them</li>
+      <li>Ladders, carved steps, and a lamp flame that warns of firedamp</li>
+      <li>Panning in the creeks for placer gold</li>
+      <li>Mills and smelters that pay more than selling raw ore</li>
+      <li>Touch controls built for iPhone and iPad</li>
+      <li>Retro pixel art and sound, made by hand in code</li>
+      <li>No account, and your claim saves on your device</li>
+    </ul>
+    <div class="license">
+      <h3>Free to start</h3>
+      <p>The town and the coal, iron and copper districts are free to play. The free version shows an occasional ad: an optional one to skip the doctor's fee, and at most one full-screen ad every 10 minutes after a sale, never in your first 15 minutes.</p>
+      <p>The Prospector's License, a one-time purchase, opens the gold, silver and uranium claims with their mill and the Geiger counter, and removes ads.</p>
+    </div>
+  </section>
+
+  <footer><p>Outcropper is in development for iPhone and iPad. Screens on this page are from the current development build; districts, features and pricing may change before release, and pricing will be posted here before launch.</p><p>A game by <a href="/">Stamp Mill Software</a> &middot; <a href="privacy.html#outcropper">Privacy</a> &middot; <a href="mailto:apps@stampmillsoftware.com">apps@stampmillsoftware.com</a></p><p>&copy; 2026 Stamp Mill Software, a <a href="https://lodelineholdings.com/">Lodeline Holdings</a> company.</p></footer>
+</div>
+</body>
+</html>
