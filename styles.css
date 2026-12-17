@@ -119,3 +119,12 @@ p { max-width: var(--measure); }
   .app-head .wrap { align-items: flex-start; }
   main section { padding-block: 3rem; }
 }
+
+/* Articles */
+.article .prose { max-width: 46rem; }
+.article .prose h2 { margin-top: 2.2rem; }
+.article .prose li { margin-bottom: .5rem; }
+.article table { border-collapse: collapse; width: 100%; margin: 1.2rem 0; font-size: .95rem; }
+.article th, .article td { text-align: left; padding: .5rem .75rem; border-bottom: 1px solid #d9dee5; }
+.article th { font-weight: 700; }
+.article .kicker { margin: 0 0 .5rem; font-weight: 600; }
